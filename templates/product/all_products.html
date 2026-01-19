@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="mt-4 card card-body">
+    <h4 class="text-center fw-bolder">Product List</h4>
+    <hr>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th class="fw-bolder">Product Name</th>
+                <th class="fw-bolder">Product Desc.</th>
+                <th class="fw-bolder">Price(₹)</th>
+                <th class="fw-bolder">Edit</th>
+                <th class="fw-bolder">Delete</th>
+            </tr>
+        </thead>
+        <tbody id="productList">
+            {% include "partial/product_rows.html" %}
+        </tbody>
+    </table>
+</div>
+{% endblock content %}

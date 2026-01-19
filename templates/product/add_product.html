@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Add Product & Home {% endblock title %}
+
+{% block content %}
+
+<h3 class="text-center fw-bolder">{% if is_edit %}Edit Product{% else %}Add Product Here{% endif %}</h3>
+
+<div class="mt-4 card card-body">
+    <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="product_id" id="product_id" value="{% if product %}{{ product.id }}{% endif %}">
+        
+        <div class="mb-4">
+            <label for="product_name" class="fw-bolder form-label">Product Name</label>
+            <input class="form-control" type="text" name="product_name" id="product_name" value="{{ product.name|default:'' }}" placeholder="Enter The Product Name...">
+        </div>
+
+        <div class="mb-4">
+            <label for="product_desc" class="fw-bolder form-label">Product Description</label>
+            <textarea class="form-control" name="product_desc" id="product_desc" placeholder="Enter The Product Description...." rows="3">{{ product.description|default:'' }}</textarea>
+        </div>
+
+        <div class="mb-4">
+            <label for="product_price" class="fw-bolder form-label">Product Price</label>
+            <input class="form-control" type="number" step="0.01" name="product_price" id="product_price" value="{{ product.price|default:'' }}" placeholder="Enter The Product Price...">
+        </div>
+        <button type="submit" id="saveproductBtn" class="btn btn-success">
+            {% if is_edit %}Update{% else %}SAVE{% endif %}
+        </button>
+    </form>
+    <div id="acknowledge"></div>
+</div>
+
+{% endblock content %}

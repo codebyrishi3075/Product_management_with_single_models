@@ -1,0 +1,13 @@
+{% for product in products %}
+    <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>₹ {{ product.price }}</td>
+        <td>
+            <a href="/edit/{{ product.id }}/" class="btn btn-primary edit-btn">Edit</a>
+        </td>
+        <td>
+            <button class="btn btn-danger delete-btn" data-id="{{ product.id }}">Delete</button>
+        </td>
+    </tr>
+{% endfor %}
